@@ -1,7 +1,7 @@
 // MindHero – מבחנים בבית הספר: עולם נפרד, עם שותף שגדל בתוך ביצה ובוקע בערב המבחן
-import { $, $$, esc, modal, toast, beep, confetti, today } from './ui.js?v=35';
-import { GEO_TOPICS, FRAC_TOPICS, gcd, genQ, checkAnswer, answerHTML, prismSVG, pyramidSVG, roundSVG, netSVG, boxSVG, F, M, X } from './schoolgen.js?v=35';
-import { CREATURES, STAGE_NAME, creatureSVG, eggSVG } from './creatures.js?v=35';
+import { $, $$, esc, modal, toast, beep, confetti, today } from './ui.js?v=36';
+import { GEO_TOPICS, FRAC_TOPICS, gcd, genQ, checkAnswer, answerHTML, prismSVG, pyramidSVG, roundSVG, netSVG, boxSVG, F, M, X } from './schoolgen.js?v=36';
+import { CREATURES, STAGE_NAME, creatureSVG, eggSVG } from './creatures.js?v=36';
 
 let C = null; // הקשר מהאפליקציה: P, save, setScreen, home, bossHour, mentorFace
 export function initSchool(ctx) { C = ctx; }
@@ -313,9 +313,32 @@ export function homeCardHTML() {
   const x = hatchReady || next;
   return `<button class="school-card ${themeCls(x.ex)} ${hatchReady ? 'hatch' : ''}" id="schoolbtn"><span class="sc-fig">${x.s.cr ? eggSVG(x.s.cr, overall(x.s) / 100, { size: 58 }) : '📚'}</span><span class="ch-t"><small>📚 מבחנים בבית הספר</small><b>${hatchReady ? `🥚 הביצה של ${esc(x.s.cname)} בוקעת!` : `${x.E.title}: ${x.E.subject}`}</b><small>${hatchReady ? 'בוא לראות מה גדל בפנים' : `${dateHe(x.E.date)} · ${x.dl === 0 ? 'היום!' : `עוד ${x.dl} ${x.dl === 1 ? 'יום' : 'ימים'}`} · מוכנות ${overall(x.s)}%`}</small></span><span class="go">כניסה</span></button>`;
 }
+// דקות תרגול לבית הספר ביום מסוים (שני המבחנים יחד או לפי מבחן)
+export function schoolMin(p, day = today(), ex = null) { const sch = p.school || {}; return Math.round((ex ? [ex] : Object.keys(EXAMS)).reduce((t, e) => t + (sch[e]?.sec?.[day] || 0), 0) / 60); }
+function dailyUsageHTML(p) {
+  const sch = p.school || {}; const N = 14;
+  const days = Array.from({ length: N }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (N - 1) + i); const k = today(d);
+    const row = { k, l: `${d.getDate()}.${d.getMonth() + 1}`, dn: DAYS_HE[d.getDay()] };
+    Object.keys(EXAMS).forEach(e => { const s = sch[e] || {}; const ses = (s.sessions || []).filter(x => x.date === k);
+      row[e] = { min: Math.round((s.sec?.[k] || 0) / 60), q: ses.reduce((a, x) => a + x.n, 0), ok: ses.reduce((a, x) => a + x.ok, 0), les: ses.filter(x => x.mode === 'lesson').length, mock: ses.filter(x => x.mode === 'mock').length }; });
+    return row; });
+  const t = days[N - 1], tot = e => days.reduce((a, d) => a + d[e].min, 0);
+  const max = Math.max(20, ...days.map(d => d.geo.min + d.frac.min));
+  const W = 640, H = 150, pl = 26, bw = (W - pl) / N, Y = v => 10 + (1 - v / max) * (H - 36);
+  const chart = `<svg viewBox="0 0 ${W} ${H}" class="pchart" dir="ltr" role="img" aria-label="דקות תרגול ביום">${[0, Math.round(max / 2), max].map(v => `<line x1="${pl}" x2="${W}" y1="${Y(v)}" y2="${Y(v)}" stroke="#2c3b78" stroke-dasharray="3 4"/><text x="${pl - 5}" y="${Y(v) + 4}" font-size="10" fill="#9aa6d1" text-anchor="end">${v}</text>`).join('')}
+    ${days.map((d, i) => { const x = pl + i * bw + bw * .2, w = bw * .6, g = d.geo.min, f = d.frac.min;
+      return `<rect x="${x}" y="${Y(g)}" width="${w}" height="${Y(0) - Y(g)}" rx="2" fill="#a78bfa"><title>${d.l}: מנסרות ${g} דק׳</title></rect><rect x="${x}" y="${Y(g + f)}" width="${w}" height="${Y(g) - Y(g + f)}" rx="2" fill="#f472b6"><title>${d.l}: שברים ${f} דק׳</title></rect>
+      ${g + f ? `<text x="${x + w / 2}" y="${Y(g + f) - 3}" font-size="10" fill="#eef2ff" text-anchor="middle">${g + f}</text>` : ''}<text x="${x + w / 2}" y="${H - 6}" font-size="10" fill="#9aa6d1" text-anchor="middle">${d.l}</text>`; }).join('')}</svg>`;
+  const rows = days.slice().reverse().filter(d => d.geo.min + d.frac.min + d.geo.q + d.frac.q > 0);
+  const cell = x => x.min || x.q ? `${x.min} דק׳ · ${x.q} שאלות${x.q ? ` (${Math.round(x.ok / x.q * 100)}%)` : ''}${x.les ? ` · ${x.les === 1 ? 'שיעור אחד' : x.les + ' שיעורים'}` : ''}${x.mock ? ` · ${x.mock === 1 ? 'מבחן דמה' : x.mock + ' מבחני דמה'}` : ''}` : '–';
+  return `<div class="p-card"><h4>📅 שימוש יומי – מבחני בית הספר</h4>
+    <div class="rec-grid"><div><b>${t.geo.min + t.frac.min}′</b><small>היום (שני המבחנים)</small></div><div><b>${t.geo.min}′</b><small>💎 מנסרות היום</small></div><div><b>${t.frac.min}′</b><small>☁️ שברים היום</small></div><div><b>${tot('geo') + tot('frac')}′</b><small>14 ימים אחרונים</small></div></div>
+    ${chart}<p class="muted small r-legend-s"><i style="background:#a78bfa"></i>מנסרות (גיאומטריה) <i style="background:#f472b6"></i>שברים (מתמטיקה) · הזמן נספר רק כשהוא פעיל בפועל.</p>
+    ${rows.length ? `<table class="ptable"><tr><th>יום</th><th>💎 מנסרות</th><th>☁️ שברים</th></tr>${rows.map(d => `<tr><td>${d.dn} ${d.l}</td><td>${cell(d.geo)}</td><td>${cell(d.frac)}</td></tr>`).join('')}</table>` : '<p class="muted">עוד אין פעילות בעולם של מבחני בית הספר.</p>'}</div>`;
+}
 export function parentSchoolHTML(p) {
   const sch = p.school || {};
-  return Object.entries(EXAMS).map(([ex, E]) => {
+  return dailyUsageHTML(p) + Object.entries(EXAMS).map(([ex, E]) => {
     const s = sch[ex]; const dl = daysLeft(E.date);
     if (!s) return `<div class="p-card"><h4>${E.worldG} ${E.title}: ${E.subject}</h4><p class="muted">${dateHe(E.date)} · עוד לא התחיל לתרגל.</p></div>`;
     const T = E.topics, mins = Math.round(Object.values(s.sec || {}).reduce((a, b) => a + b, 0) / 60);

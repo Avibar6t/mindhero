@@ -828,3 +828,5 @@ body.report-open>*:not(#print-report){display:none!important}
 .db-ic{font-size:2.4rem}.db-t{flex:1;display:flex;flex-direction:column;gap:3px}.db-t b{font:700 1.2rem var(--fd)}.db-t small{color:var(--mut)}
 .db-bar{display:block;height:8px;border-radius:99px;background:#ffffff1a;overflow:hidden;margin-top:4px}.db-bar i{display:block;height:100%;background:linear-gradient(270deg,#22d3ee,#fbbf24);border-radius:99px}
 @media (max-width:600px){.dayoff-buy{flex-wrap:wrap}.dayoff-buy .btn{flex:1 1 100%}}
+.r-legend-s{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}.r-legend-s i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px}
+#toschool{color:var(--mind);font-weight:700}

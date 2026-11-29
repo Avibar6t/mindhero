@@ -1,13 +1,13 @@
 // MindHero – מסך הורה (תומך בשני הורים)
-import * as DB from './store.js?v=35';
-import { CHAPTERS, CH_ORDER } from './bank.js?v=35';
-import { heroSVG, rankOf } from './hero.js?v=35';
-import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=35';
-import { ic, moodFace } from './icons.js?v=35';
-import { battleScreen, PARENT_HERO } from './battle.js?v=35';
-import { parentSchoolHTML } from './school.js?v=35';
-import { openReport } from './report.js?v=35';
-import { analysisHTML } from './analysis.js?v=35';
+import * as DB from './store.js?v=36';
+import { CHAPTERS, CH_ORDER } from './bank.js?v=36';
+import { heroSVG, rankOf } from './hero.js?v=36';
+import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=36';
+import { ic, moodFace } from './icons.js?v=36';
+import { battleScreen, PARENT_HERO } from './battle.js?v=36';
+import { parentSchoolHTML, schoolMin } from './school.js?v=36';
+import { openReport } from './report.js?v=36';
+import { analysisHTML } from './analysis.js?v=36';
 
 const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'עכשיו' : m < 60 ? `לפני ${m} דק׳` : m < 1440 ? `לפני ${Math.round(m / 60)} שע׳` : `לפני ${Math.round(m / 1440)} ימים`; };
 const HARD = ['stressed', 'quit', 'frustrated'];
@@ -141,6 +141,7 @@ export async function parentScreen(ctx) {
     el.innerHTML = `${kidTabs()}
       <div class="p-head"><div class="mini-h big">${heroSVG(p)}</div><div><h2>${esc(p.name)}</h2><p>רמה ${p.level} · ${rankOf(p.level)} · רצף ${p.streak || 0} ימים</p><p class="muted">פעילות אחרונה: ${lastDay || 'עדיין אין'}</p></div><button class="btn small gold p-export" id="rpdf">${ic('chart')} ייצוא דוח PDF</button></div>
       <div class="rec-grid"><div><b>${days[13].v}′</b><small>היום (יעד ${goal}′)</small></div><div><b>${wMin}′</b><small>7 ימים אחרונים</small></div><div><b>${wQ ? Math.round(wOk / wQ * 100) : 0}%</b><small>דיוק השבוע · ${wQ} שאלות</small></div><div><b>${p.records?.bestBoss || 0}%</b><small>שיא בקרב בוס</small></div></div>
+      ${p.school ? `<p class="muted small">📚 בנוסף, במבחני בית הספר: <b>${schoolMin(p)}</b> דק׳ היום (סה״כ באפליקציה היום: <b>${days[13].v + schoolMin(p)}</b> דק׳) – <a href="#" id="toschool">פירוט בלשונית "בית ספר"</a></p>` : ''}
       <p class="muted small">🔥 רצף: <b>${p.streak || 0}</b> ימים · 🏖️ כרטיסי יום חופש שמורים: <b>${p.dayOffs || 0}</b> · ימי חופש שנוצלו: <b>${Object.values(p.days || {}).filter(x => x.off).length}</b>${p.days?.[Object.keys(p.days || {}).sort().pop()]?.off ? ' · היום הוא יום חופש' : ''}</p>
       ${progressHTML(p)}
       ${activityHTML(p, actDay)}
@@ -158,6 +159,7 @@ export async function parentScreen(ctx) {
         <textarea id="enc" placeholder="או כתבו הודעה משלכם"></textarea><button class="btn primary" id="encsend">${ic('send')} שליחה – תופיע לו במסך הבית</button></div>`;
     bindKid(el);
     $('#rpdf', el).onclick = () => openReport(p, team);
+    const ts = $('#toschool', el); if (ts) ts.onclick = e => { e.preventDefault(); tab = 'school'; render(); };
     $$('[data-day]', el).forEach(b => b.onclick = () => { actDay = b.dataset.day; render(); });
     bindProgress(el, p);
     $$('[data-q]', el).forEach(b => b.onclick = () => $('#enc').value = b.dataset.q);
