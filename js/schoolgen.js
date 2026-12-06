@@ -14,7 +14,7 @@ export const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b
 export const simp = (n, d) => { const g = gcd(n, d); return [n / g, d / g]; };
 // ייצוג HTML של שבר / מספר מעורב (תמיד LTR)
 export const F = (n, d) => `<span class="fr"><i>${n}</i><i>${d}</i></span>`;
-export const M = (w, n, d) => n === 0 ? `${w}` : w ? `<span class="mixd">${w}${F(n, d)}</span>` : F(n, d);
+export const M = (w, n, d) => n === 0 ? `${w}` : w ? `<span class="mixd" dir="ltr"><b class="mw">${w}</b>${F(n, d)}</span>` : F(n, d);
 export const X = s => `<span class="mx" dir="ltr">${s}</span>`;
 export function mixed(n, d) { [n, d] = simp(n, d); const w = Math.floor(n / d), r = n - w * d; return { w, n: r, d }; }
 export const showVal = (n, d) => { const m = mixed(n, d); return M(m.w, m.n, m.d); };

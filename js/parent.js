@@ -1,13 +1,13 @@
 // MindHero – מסך הורה (תומך בשני הורים)
-import * as DB from './store.js?v=36';
-import { CHAPTERS, CH_ORDER } from './bank.js?v=36';
-import { heroSVG, rankOf } from './hero.js?v=36';
-import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=36';
-import { ic, moodFace } from './icons.js?v=36';
-import { battleScreen, PARENT_HERO } from './battle.js?v=36';
-import { parentSchoolHTML, schoolMin } from './school.js?v=36';
-import { openReport } from './report.js?v=36';
-import { analysisHTML } from './analysis.js?v=36';
+import * as DB from './store.js?v=37';
+import { CHAPTERS, CH_ORDER } from './bank.js?v=37';
+import { heroSVG, rankOf } from './hero.js?v=37';
+import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=37';
+import { ic, moodFace } from './icons.js?v=37';
+import { battleScreen, PARENT_HERO } from './battle.js?v=37';
+import { parentSchoolHTML, schoolMin } from './school.js?v=37';
+import { openReport } from './report.js?v=37';
+import { analysisHTML } from './analysis.js?v=37';
 
 const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'עכשיו' : m < 60 ? `לפני ${m} דק׳` : m < 1440 ? `לפני ${Math.round(m / 60)} שע׳` : `לפני ${Math.round(m / 1440)} ימים`; };
 const HARD = ['stressed', 'quit', 'frustrated'];

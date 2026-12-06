@@ -1,18 +1,18 @@
 // MindHero – האפליקציה הראשית
-import * as DB from './store.js?v=36';
-import { LS } from './store.js?v=36';
-import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=36';
-import { generate } from './gen.js?v=36';
-import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=36';
-import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=36';
-import { ic, moodFace, lobbyScene } from './icons.js?v=36';
-import { TOPICS, topicById, grid100 } from './learn.js?v=36';
-import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=36';
-import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=36';
-import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=36';
-import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=36';
-import { startExam } from './exam.js?v=36';
-import { parentScreen } from './parent.js?v=36';
+import * as DB from './store.js?v=37';
+import { LS } from './store.js?v=37';
+import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=37';
+import { generate } from './gen.js?v=37';
+import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=37';
+import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=37';
+import { ic, moodFace, lobbyScene } from './icons.js?v=37';
+import { TOPICS, topicById, grid100 } from './learn.js?v=37';
+import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=37';
+import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=37';
+import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=37';
+import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=37';
+import { startExam } from './exam.js?v=37';
+import { parentScreen } from './parent.js?v=37';
 
 const app = $('#app');
 export const S = { team: null, teamData: null, pid: null, p: null, active: false, lastInput: Date.now(), inQuestion: null, messages: [] };
@@ -194,6 +194,10 @@ const NEWS_LOG = [
   בראש <b>חנות האגדות</b> מחכה עכשיו פרס מיוחד: <b>כרטיס יום חופש עם פרסים</b> – ב-<b>2,500 מטבעות</b> רגילים.<br><br>
   ביום שתבחר: לא מתאמנים, <b>הרצף נשמר</b>, היום נספר ליעד השבועי, ונפתחת <b>תיבת פרסים</b> עם רקע חדש ומתנות מצחיקות.<br><br>
   יש לך עכשיו ${P().coins} מטבעות. כל משימה מקרבת אותך! 💰` },
+  { id: 'n-2026-12-06', title: 'שמעתי אותך! 👂', html: () => `${esc(P().name)}, ההערה שלך הגיעה למעבדה – ותוקנה!<br><br>
+  ב<b>מספר מעורב</b> (כמו <span class="mixd" dir="ltr"><b class="mw">4</b><span class="fr"><i>2</i><i>5</i></span></span>) השלם היה קטן מדי, וקל היה לפספס אותו.<br>
+  עכשיו <b>השלם גדול ומודגש</b>, וכל המספר המעורב מסומן יחד – כדי שיהיה ברור שזה מספר אחד: ארבע ושתי חמישיות.<br><br>
+  תודה שעזרת לשפר את MindHero. כך עושים אלופים! 🏆` },
 ];
 const NEWS_LATEST = NEWS_LOG[NEWS_LOG.length - 1].id;
 function unseenNews(p) { const i = NEWS_LOG.findIndex(n => n.id === p.seenNews); return NEWS_LOG.slice(i < 0 ? NEWS_LOG.length - 1 : i + 1).filter(n => n.html); }

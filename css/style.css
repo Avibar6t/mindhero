@@ -830,3 +830,8 @@ body.report-open>*:not(#print-report){display:none!important}
 @media (max-width:600px){.dayoff-buy{flex-wrap:wrap}.dayoff-buy .btn{flex:1 1 100%}}
 .r-legend-s{display:flex;gap:6px 12px;flex-wrap:wrap;align-items:center}.r-legend-s i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:4px}
 #toschool{color:var(--mind);font-weight:700}
+/* מספר מעורב: השלם בולט ומוצמד לשבר, וכולו מסומן כיחידה אחת */
+.mixd{display:inline-flex;align-items:center;gap:1px;padding:1px 5px 1px 4px;margin:0 2px;border-radius:8px;background:#ede9fe;border:1.5px solid #c4b5fd;vertical-align:middle;line-height:1}
+.mixd>.mw{font-weight:800;font-size:1.55em;line-height:1;margin-inline-end:1px}
+.world-frac .mixd{background:#fce7f3;border-color:#f9a8d4}
+.feedback .mixd,.w-partner .mixd,.sheet .mixd{color:#0f172a}
