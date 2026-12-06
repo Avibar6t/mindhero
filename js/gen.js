@@ -276,7 +276,10 @@ export function genShapes(diff, seed) {
     tip: 'התשובות השגויות בנויות כך שהן נכונות כמעט – חוץ מתכונה אחת. לכן חשוב לבדוק את כל התכונות.',
   };
 }
-const same = (a, b) => a.shape === b.shape && a.color === b.color && a.count === b.count && a.rot === b.rot && a.fill === b.fill;
+// השוואה חזותית: סיבוב שלא משנה את המראה (עיגול, ריבוע ב-90°, משושה ב-60° וכו') לא נחשב הבדל
+const SYM = { circle: 1, square: 90, triangle: 120, star: 72, diamond: 180, hexagon: 60 };
+const vkey = c => { const sy = SYM[c.shape] || 360; const r = sy === 1 ? 0 : (((c.rot || 0) % sy) + sy) % sy; return [c.shape, c.color, c.count, r, !!c.fill].join('|'); };
+const same = (a, b) => vkey(a) === vkey(b);
 function shuffle(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
 function shapePath(s, x, y, sz) {
@@ -299,7 +302,7 @@ export function cellSVG(c, size = 80) {
   return `<svg viewBox="0 0 80 80" width="${size}" height="${size}"><g ${st}>${body}</g></svg>`;
 }
 
-import { genVerbal, genAnalogy, genLogic } from './gen2.js?v=40';
+import { genVerbal, genAnalogy, genLogic } from './gen2.js?v=41';
 export const GEN_CH = ['verbal', 'series', 'analogy', 'logic', 'math', 'shapes'];
 export function generate(ch, diff, seed, learned) {
   if (ch === 'verbal') return genVerbal(diff, seed);
