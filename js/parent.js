@@ -1,13 +1,14 @@
 // MindHero – מסך הורה (תומך בשני הורים)
-import * as DB from './store.js?v=37';
-import { CHAPTERS, CH_ORDER } from './bank.js?v=37';
-import { heroSVG, rankOf } from './hero.js?v=37';
-import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=37';
-import { ic, moodFace } from './icons.js?v=37';
-import { battleScreen, PARENT_HERO } from './battle.js?v=37';
-import { parentSchoolHTML, schoolMin } from './school.js?v=37';
-import { openReport } from './report.js?v=37';
-import { analysisHTML } from './analysis.js?v=37';
+import * as DB from './store.js?v=39';
+import { CHAPTERS, CH_ORDER } from './bank.js?v=39';
+import { heroSVG, rankOf } from './hero.js?v=39';
+import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=39';
+import { ic, moodFace } from './icons.js?v=39';
+import { battleScreen, PARENT_HERO } from './battle.js?v=39';
+import { parentFriendsHTML, bindParentFriends } from './social.js?v=39';
+import { parentSchoolHTML, schoolMin } from './school.js?v=39';
+import { openReport } from './report.js?v=39';
+import { analysisHTML } from './analysis.js?v=39';
 
 const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'עכשיו' : m < 60 ? `לפני ${m} דק׳` : m < 1440 ? `לפני ${Math.round(m / 60)} שע׳` : `לפני ${Math.round(m / 1440)} ימים`; };
 const HARD = ['stressed', 'quit', 'frustrated'];
@@ -199,6 +200,9 @@ export async function parentScreen(ctx) {
     });
     $$('[data-play]', el).forEach(b => b.onclick = () => playDuel(duels.find(d => d.id === b.dataset.play)));
     $$('[data-watch]', el).forEach(b => b.onclick = () => watch(duels.find(d => d.id === b.dataset.watch)));
+    // חברים מחוץ לצוות – לכל ילד
+    const fx = document.createElement('div'); el.appendChild(fx);
+    (async () => { const parts = await Promise.all(players.map(async k => `<div class="p-card"><h4>👥 החברים של ${esc(k.name)} מחוץ לצוות</h4>${await parentFriendsHTML(k)}</div>`)); fx.innerHTML = parts.join(''); bindParentFriends(fx, () => { tab = 'duel'; render(); }); })();
   }
 
   async function watch(d) {

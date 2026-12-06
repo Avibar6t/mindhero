@@ -1,18 +1,19 @@
 // MindHero – האפליקציה הראשית
-import * as DB from './store.js?v=37';
-import { LS } from './store.js?v=37';
-import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=37';
-import { generate } from './gen.js?v=37';
-import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=37';
-import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=37';
-import { ic, moodFace, lobbyScene } from './icons.js?v=37';
-import { TOPICS, topicById, grid100 } from './learn.js?v=37';
-import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=37';
-import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=37';
-import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=37';
-import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=37';
-import { startExam } from './exam.js?v=37';
-import { parentScreen } from './parent.js?v=37';
+import * as DB from './store.js?v=39';
+import { LS } from './store.js?v=39';
+import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=39';
+import { generate } from './gen.js?v=39';
+import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=39';
+import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=39';
+import { ic, moodFace, lobbyScene } from './icons.js?v=39';
+import { TOPICS, topicById, grid100 } from './learn.js?v=39';
+import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=39';
+import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=39';
+import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=39';
+import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=39';
+import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=39';
+import { startExam } from './exam.js?v=39';
+import { parentScreen } from './parent.js?v=39';
 
 const app = $('#app');
 export const S = { team: null, teamData: null, pid: null, p: null, active: false, lastInput: Date.now(), inQuestion: null, messages: [] };
@@ -198,6 +199,11 @@ const NEWS_LOG = [
   ב<b>מספר מעורב</b> (כמו <span class="mixd" dir="ltr"><b class="mw">4</b><span class="fr"><i>2</i><i>5</i></span></span>) השלם היה קטן מדי, וקל היה לפספס אותו.<br>
   עכשיו <b>השלם גדול ומודגש</b>, וכל המספר המעורב מסומן יחד – כדי שיהיה ברור שזה מספר אחד: ארבע ושתי חמישיות.<br><br>
   תודה שעזרת לשפר את MindHero. כך עושים אלופים! 🏆` },
+  { id: 'n-2026-12-06b', title: 'חברים מחוץ לצוות + קרב חי! ⚡', html: () => `${esc(P().name)}, עכשיו אפשר להילחם גם בחברים שלא בצוות שלך!<br><br>
+  <b>👥 קוד חבר</b> – במסך <b>דו-קרב</b> מחכה לך קוד אישי. תגיד אותו לחבר, והוא מקליד אותו אצלו (או שאתה מקליד את שלו). אחרי שמאשרים – אתם חברים.<br><br>
+  <b>⚔️ אתגר</b> – שולחים לחבר 8 שאלות. כל אחד פותר מתי שנוח לו, והתוצאות נחשפות בזירה.<br><br>
+  <b>⚡ קרב חי</b> – כשהחבר מחובר (נקודה ירוקה), מזמינים אותו לקרב בזמן אמת: ספירה לאחור, שניכם פותרים יחד, ורואים בפס למטה כמה שאלות היריב כבר פתר. בסוף – ישר לזירה!<br><br>
+  יאללה, לאסוף חברים ויריבים! 💪` },
 ];
 const NEWS_LATEST = NEWS_LOG[NEWS_LOG.length - 1].id;
 function unseenNews(p) { const i = NEWS_LOG.findIndex(n => n.id === p.seenNews); return NEWS_LOG.slice(i < 0 ? NEWS_LOG.length - 1 : i + 1).filter(n => n.html); }
@@ -211,6 +217,7 @@ function showNews(after) {
 // ----- בוס הערב -----
 const bossHour = () => S.teamData?.bossHour ?? 18;
 initSchool({ P, save, setScreen, home, bossHour, mentorPopup });
+initSocial({ P, save, setScreen, home, mentorPopup, runQuiz: (...a) => runQuiz(...a), mixed: (...a) => mixed(...a), addXP: (...a) => addXP(...a), duelScreen: () => duelScreen(), app: () => app });
 function eveningState() {
   const p = P(); const h = new Date().getHours() + new Date().getMinutes() / 60, st = bossHour();
   if (p.eveBoss === today()) return 'done';
@@ -259,12 +266,12 @@ export function pickOne(ch, diff, avoid = new Set(), o = {}) {
   const bank = (BANK[ch] || []).filter(q => (!learned || !q.topic || learned[q.topic]) && okQ(q));
   const bankShare = ['series', 'math', 'shapes'].includes(ch) ? 0.4 : 0.5;
   const fromBank = () => take(bank.map(q => [Math.abs(q.diff - diff) * 1.2 + Math.random() * 0.8, q]).sort((a, b) => a[0] - b[0])[0][1]);
-  if (bank.length && Math.random() < bankShare) return fromBank();
+  if (!o.genOnly && bank.length && Math.random() < bankShare) return fromBank();
   for (const d of [diff, diff - 1, diff + 1, diff - 2, diff + 2].map(clampD)) for (let t = 0; t < 25; t++) {
     const q = generate(ch, d, (Math.random() * 1e9) | 0, learned);
     if (q && okQ(q)) return take(q);
   }
-  return bank.length ? fromBank() : null;
+  return bank.length && !o.genOnly ? fromBank() : null;
 }
 // בוחר שאלה; אם בפרק אין יותר שאלות "חדשות" – עובר לפרק אחר (לעולם לא שובר את החוק)
 function pickSafe(ch, diff, avoid, o) {
@@ -554,7 +561,7 @@ async function home() {
           : st === 'done' ? `<div class="eve-card done"><span class="tile">${ic('check')}</span><span class="ch-t"><b>נלחמת היום בבוס הערב</b><small>מחר ב-${bossHour()}:00 יופיע בוס חדש</small></span></div>`
           : `<div class="eve-card"><span class="tile">${ic('boss')}</span><span class="ch-t"><b>בוס הערב הסתלק</b><small>מחר ב-${bossHour()}:00 יגיע בוס חדש</small></span></div>`; })() : ''}
       ${isMobile() && !matchMedia('(display-mode: standalone)').matches && !navigator.standalone && !LS.get('mh_noinstall', false) ? `<div class="install-card"><span class="tile">${ic('star')}</span><span class="ch-t"><b>להתקין את MindHero בטלפון</b><small>${/iphone|ipad/i.test(navigator.userAgent) ? 'בספארי: כפתור השיתוף ← "הוספה למסך הבית"' : 'אייקון במסך הבית, נפתח כמו אפליקציה'}</small></span>${/iphone|ipad/i.test(navigator.userAgent) ? '' : '<button class="btn small primary" id="inst">התקנה</button>'}<button class="icon-btn" id="noinst" aria-label="סגירה">${ic('x')}</button></div>` : ''}
-      <div id="msg-banner"></div>
+      <div id="msg-banner"></div><div id="social-banner"></div>
       <section class="quest"><h3>המסלול של היום <small>${doneN}/${plan.missions.length} הושלמו</small></h3><div class="path">
         ${plan.missions.map((m, i) => { const done = plan.done[m.id]; const next = !done && plan.missions.slice(0, i).every(x => plan.done[x.id]); const lock = !p.diag && m.kind !== 'diag'; const dn = m.kind === 'diag' ? (p.diagState?.res?.length || 0) : 0;
           return `<button class="mission ${done ? 'done' : ''} ${next ? 'next' : ''} ${lock ? 'locked' : ''}" data-id="${m.id}"><span class="node">${ic(done ? 'check' : lock ? 'lock' : m.icon)}</span><span class="m-t"><b>${m.title}</b><small>${dn ? `עצרת בשאלה ${dn + 1} מתוך 18 – ממשיכים מאותה נקודה` : m.sub}</small></span>${next ? `<span class="go">${dn ? 'המשך' : 'התחלה'}</span>` : `<span class="m-min">${ic('clock')}${m.min}′</span>`}</button>`; }).join('')}
@@ -587,6 +594,7 @@ async function home() {
   if (p.diag && unseenNews(p).length) return showNews(home);
   const fresh = p.diag ? checkSupers(p) : []; if (fresh.length) { save(true); return superReveal(fresh, home); }
   loadMessages();
+  if (S._socialPid !== S.pid) { S._socialPid = S.pid; startSocial().then(() => homeBanners($('#social-banner'))); } else homeBanners($('#social-banner'));
 }
 async function loadMessages() {
   S.messages = await DB.listMessages(S.team);
@@ -734,7 +742,7 @@ function runQuiz(cfg) {
       xp = 2; // גם ניסיון שווה משהו
     }
     xp = Math.round(xp); R.xp += xp; addXP(xp);
-    R.res.push({ q, ok, t, r });
+    R.res.push({ q, ok, t, r }); try { cfg.onStep?.(R.res.length, ok); } catch (e) { console.warn(e); }
     if (cfg.kind === 'diag' && p.diagState) p.diagState.res = R.res.map(x => ({ ch: x.q.ch, ok: x.ok }));
     beep(ok ? 'ok' : 'bad');
     const praise = ['מצוין', 'בול', 'יפה מאוד', 'כל הכבוד', 'חשיבה חדה', 'בדיוק ככה'];
@@ -1155,7 +1163,8 @@ async function duelScreen() {
   const parents = DB.parentsOf(S.teamData);
   setScreen(`<header class="topbar"><button class="icon-btn" id="bk" aria-label="חזרה">${ic('back')}</button><b>${ic('duel')} דו-קרב</b><span></span></header>
   <main class="list-screen"><p class="lead">שני השחקנים פותרים בדיוק את אותן 8 שאלות. התוצאות נשארות סודיות עד ששניכם מסיימים – ואז הגיבורים נפגשים בזירה. מנצח מי שצדק ביותר שאלות; בתיקו – המהיר. ניצחון שווה 40 XP.</p>
-  <h4>את מי לאתגר?</h4><div class="opp">
+  <div id="friends-sec"></div>
+  <h4>את מי לאתגר בצוות?</h4><div class="opp">
     ${parents.map(pr => `<button class="opp-b" data-to="${pr.id}" data-n="${esc(pr.name)}"><span class="mini-h">${heroSVG(PARENT_HERO)}</span>${esc(pr.name)}${rivalry(duels, pr.id)}</button>`).join('')}
     ${players.map(x => `<button class="opp-b" data-to="${x.id}" data-n="${esc(x.name)}"><span class="mini-h">${heroSVG(x)}</span>${esc(x.name)}${rivalry(duels, x.id)}</button>`).join('')}</div>
   <div class="p-card"><h4>${ic('send')} אתגר פתוח</h4><p class="muted" style="margin:0 0 10px">קישור שאפשר לשלוח לכל אחד – סבא, דודה או חבר. הם כותבים שם ופותרים את אותן 8 שאלות, בלי הרשמה.</p><button class="btn primary" id="opench">יצירת אתגר פתוח</button>
@@ -1170,7 +1179,7 @@ async function duelScreen() {
       await DB.submitChallenge(id, 'owner', { name: P().name, ok, t, owner: true }); addXP(15); save(true);
       shareChallenge(id); } });
   };
-  renderChallenges();
+  renderChallenges(); renderFriends($('#friends-sec'));
   $('#bk').onclick = home;
   $$('.opp-b').forEach(b => b.onclick = async () => {
     const qs = await duelQs(b.dataset.to);

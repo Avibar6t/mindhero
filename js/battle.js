@@ -1,10 +1,10 @@
 // MindHero – זירת הקרב: אנימציה של שני הגיבורים נלחמים לפי התשובות בדו-קרב
-import { heroSVG, POWERS, strongestPowerColor } from './hero.js?v=37';
-import { ic } from './icons.js?v=37';
-import { heroWithFx } from './legend.js?v=37';
-import { alliesHTML } from './school.js?v=37';
-import { heroScene, GIFTS, giftHit } from './fun.js?v=37';
-import { $, esc, beep, confetti, fmtTime, toast } from './ui.js?v=37';
+import { heroSVG, POWERS, strongestPowerColor } from './hero.js?v=39';
+import { ic } from './icons.js?v=39';
+import { heroWithFx } from './legend.js?v=39';
+import { alliesHTML } from './school.js?v=39';
+import { heroScene, GIFTS, giftHit } from './fun.js?v=39';
+import { $, esc, beep, confetti, fmtTime, toast } from './ui.js?v=39';
 
 // דמות קבועה להורה (אין לו גיבור משלו)
 export const PARENT_HERO = { style: 'tactical', skin: '#e0ac69', equip: { head: 'helmet', weapon: 'hammer', weapon2: 'shield', emblem: 'star', suit: 'silver' }, powers: { shield: 2 } };

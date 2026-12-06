@@ -1,5 +1,5 @@
 // MindHero – שמירה וסנכרון (Firebase, עם גיבוי מקומי כשאין רשת)
-import { firebaseConfig } from './firebase-config.js?v=37';
+import { firebaseConfig } from './firebase-config.js?v=39';
 
 const V = '10.12.2';
 let fb = null, db = null, cloud = false;
@@ -147,3 +147,31 @@ export async function giftDuel(code, id, pid, gift) {
   const lt = localTeam(code); if (lt?.duels[id]) { lt.duels[id].gifts = { ...(lt.duels[id].gifts || {}), [pid]: g }; saveLocalTeam(code, lt); }
   if (cloud) { try { await fb.setDoc(fb.doc(db, 'teams', code, 'duels', id), { gifts: { [pid]: g } }, { merge: true }); } catch (e) { console.warn(e); } }
 }
+
+// ===================== חברים וקרבות בין צוותים =====================
+// אוספים גלובליים: fcodes/{code} (כרטיס גיבור ציבורי), friends/{code} (תיבת דואר), xduels/{id}
+// מחיקה של שדה מקונן: כותבים null, והקורא מסנן.
+const gkey = (c, id) => `mh_g_${c}_${id}`;
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
+function deepMerge(a, b) { const o = { ...(a || {}) }; for (const [k, v] of Object.entries(b || {})) o[k] = isObj(v) && isObj(o[k]) ? deepMerge(o[k], v) : v; return o; }
+export async function gget(c, id) {
+  if (cloud) { try { const s = await fb.getDoc(fb.doc(db, c, id)); return s.exists() ? s.data() : null; } catch (e) { console.warn(e); throw e; } }
+  return LS.get(gkey(c, id), null);
+}
+export async function gset(c, id, data) {
+  if (cloud) { await fb.setDoc(fb.doc(db, c, id), data, { merge: true }); return; }
+  LS.set(gkey(c, id), deepMerge(LS.get(gkey(c, id), {}), data));
+}
+export function gwatch(c, id, cb) {
+  if (cloud) return fb.onSnapshot(fb.doc(db, c, id), s => cb(s.exists() ? s.data() : null), e => console.warn(e));
+  let last = ''; const tick = () => { const v = LS.get(gkey(c, id), null); const j = JSON.stringify(v); if (j !== last) { last = j; cb(v); } };
+  tick(); const t = setInterval(tick, 800); const on = e => { if (e.key === gkey(c, id)) tick(); }; window.addEventListener('storage', on);
+  return () => { clearInterval(t); window.removeEventListener('storage', on); };
+}
+const FALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+export async function newFriendCode() {
+  for (let k = 0; k < 8; k++) { const c = Array.from({ length: 6 }, () => FALPH[Math.floor(Math.random() * FALPH.length)]).join(''); if (!(await gget('fcodes', c))) return c; }
+  throw new Error('no code');
+}
+export const cleanCode = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+export const fmtCode = c => c ? `${c.slice(0, 3)}-${c.slice(3)}` : '';

@@ -1,5 +1,5 @@
 // רקעים לגיבור ומתנות מצחיקות לדו-קרב
-import { lobbyScene } from './icons.js?v=37';
+import { lobbyScene } from './icons.js?v=39';
 
 // r: 1 רגיל · 2 נדיר · 3 אפי
 export const BGS = {
