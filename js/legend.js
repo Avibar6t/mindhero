@@ -1,8 +1,8 @@
 // MindHero – כוחות-על לאוסף (אפקטים חזותיים בלבד), הישגים, מטבע הזהב היומי, חנות האגדות וכרטיס שיתוף
-import { heroSVG, rankOf } from './hero.js?v=39';
-import { heroScene } from './fun.js?v=39';
-import { CHAPTERS, CH_ORDER } from './bank.js?v=39';
-import { today } from './ui.js?v=39';
+import { heroSVG, rankOf } from './hero.js?v=40';
+import { heroScene } from './fun.js?v=40';
+import { CHAPTERS, CH_ORDER } from './bank.js?v=40';
+import { today } from './ui.js?v=40';
 
 // ---------------------------------------------------------------
 // כוחות-על לאוסף: לא משנים את המשחק – רק נראים מדהים ומספרים סיפור

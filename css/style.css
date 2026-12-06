@@ -799,7 +799,7 @@ body.report-open>*:not(#print-report){display:none!important}
 .qpartner{display:flex;align-items:center}.qpartner.pulse{animation:ppulse .6s}@keyframes ppulse{40%{transform:scale(1.35);filter:drop-shadow(0 0 10px #fbbf24)}}
 .hintbox{background:#fef3c7;color:#78350f;border-radius:12px;padding:10px 14px;margin-top:8px}
 .school-quiz .feedback .explain{background:#fff;color:#0f172a;border-radius:12px;padding:10px 12px;margin:8px 0}
-.explain .ex-rule{margin-bottom:6px}.explain .ex-steps small{color:#64748b;font-weight:700}.explain ol{margin:4px 0;padding-inline-start:20px}.explain li{margin:4px 0}.explain .ex-tip{background:#ecfeff;border-radius:8px;padding:6px 10px;margin-top:6px}
+.school-quiz .explain .ex-rule,.school-res .explain .ex-rule{margin-bottom:6px}.school-quiz .explain .ex-steps small,.school-res .explain .ex-steps small{color:#64748b;font-weight:700}.school-quiz .explain ol,.school-res .explain ol{margin:4px 0;padding-inline-start:20px}.school-quiz .explain li,.school-res .explain li{margin:4px 0}.school-quiz .explain .ex-tip,.school-res .explain .ex-tip{background:#ecfeff;color:#134e4a;border-radius:8px;padding:6px 10px;margin-top:6px}
 .fb-more summary{cursor:pointer;color:var(--mind);margin:6px 0}
 .school-res .grow{background:#3a2606;border:1px solid var(--amber);border-radius:12px;padding:10px 14px}
 .school-res .review .rv{background:#fff;color:#0f172a;border-radius:12px;padding:10px;margin:8px 0}

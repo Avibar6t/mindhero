@@ -1,19 +1,19 @@
 // MindHero – האפליקציה הראשית
-import * as DB from './store.js?v=39';
-import { LS } from './store.js?v=39';
-import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=39';
-import { generate } from './gen.js?v=39';
-import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=39';
-import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=39';
-import { ic, moodFace, lobbyScene } from './icons.js?v=39';
-import { TOPICS, topicById, grid100 } from './learn.js?v=39';
-import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=39';
-import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=39';
-import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=39';
-import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=39';
-import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=39';
-import { startExam } from './exam.js?v=39';
-import { parentScreen } from './parent.js?v=39';
+import * as DB from './store.js?v=40';
+import { LS } from './store.js?v=40';
+import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=40';
+import { generate } from './gen.js?v=40';
+import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=40';
+import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=40';
+import { ic, moodFace, lobbyScene } from './icons.js?v=40';
+import { TOPICS, topicById, grid100 } from './learn.js?v=40';
+import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=40';
+import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=40';
+import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=40';
+import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=40';
+import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=40';
+import { startExam } from './exam.js?v=40';
+import { parentScreen } from './parent.js?v=40';
 
 const app = $('#app');
 export const S = { team: null, teamData: null, pid: null, p: null, active: false, lastInput: Date.now(), inQuestion: null, messages: [] };
@@ -204,6 +204,9 @@ const NEWS_LOG = [
   <b>⚔️ אתגר</b> – שולחים לחבר 8 שאלות. כל אחד פותר מתי שנוח לו, והתוצאות נחשפות בזירה.<br><br>
   <b>⚡ קרב חי</b> – כשהחבר מחובר (נקודה ירוקה), מזמינים אותו לקרב בזמן אמת: ספירה לאחור, שניכם פותרים יחד, ורואים בפס למטה כמה שאלות היריב כבר פתר. בסוף – ישר לזירה!<br><br>
   יאללה, לאסוף חברים ויריבים! 💪` },
+  { id: 'n-2026-12-06c', title: 'עוד באג נתפס! 🐞', html: () => `${esc(P().name)}, תודה על העין החדה!<br><br>
+  התיבה <b>"בפעם הבאה"</b> בהסברים הייתה בהירה מדי, ואי אפשר היה לקרוא אותה. תיקנתי – עכשיו הטיפים שוב ברורים.<br><br>
+  ממשיכים לצוד באגים ביחד? כל מה שנראה לך מוזר – ספר לאבא. 🕵️` },
 ];
 const NEWS_LATEST = NEWS_LOG[NEWS_LOG.length - 1].id;
 function unseenNews(p) { const i = NEWS_LOG.findIndex(n => n.id === p.seenNews); return NEWS_LOG.slice(i < 0 ? NEWS_LOG.length - 1 : i + 1).filter(n => n.html); }
