@@ -1,7 +1,7 @@
 // MindHero – רכיבי ממשק משותפים והצגת שאלות
-import { cellSVG } from './gen.js?v=41';
-import { CHAPTERS } from './bank.js?v=41';
-import { ic } from './icons.js?v=41';
+import { cellSVG } from './gen.js?v=42';
+import { CHAPTERS } from './bank.js?v=42';
+import { ic } from './icons.js?v=42';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => [...el.querySelectorAll(s)];

@@ -1,14 +1,14 @@
 // MindHero – מסך הורה (תומך בשני הורים)
-import * as DB from './store.js?v=41';
-import { CHAPTERS, CH_ORDER } from './bank.js?v=41';
-import { heroSVG, rankOf } from './hero.js?v=41';
-import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=41';
-import { ic, moodFace } from './icons.js?v=41';
-import { battleScreen, PARENT_HERO } from './battle.js?v=41';
-import { parentFriendsHTML, bindParentFriends } from './social.js?v=41';
-import { parentSchoolHTML, schoolMin } from './school.js?v=41';
-import { openReport } from './report.js?v=41';
-import { analysisHTML } from './analysis.js?v=41';
+import * as DB from './store.js?v=42';
+import { CHAPTERS, CH_ORDER } from './bank.js?v=42';
+import { heroSVG, rankOf } from './hero.js?v=42';
+import { $, $$, esc, toast, modal, today, bars, fmtTime, renderQuestion, isCorrect, markResult, answerText, bm, explainHTML } from './ui.js?v=42';
+import { ic, moodFace } from './icons.js?v=42';
+import { battleScreen, PARENT_HERO } from './battle.js?v=42';
+import { parentFriendsHTML, bindParentFriends } from './social.js?v=42';
+import { parentSchoolHTML, schoolMin } from './school.js?v=42';
+import { openReport } from './report.js?v=42';
+import { analysisHTML } from './analysis.js?v=42';
 
 const ago = ts => { const m = Math.round((Date.now() - ts) / 60000); return m < 1 ? 'עכשיו' : m < 60 ? `לפני ${m} דק׳` : m < 1440 ? `לפני ${Math.round(m / 60)} שע׳` : `לפני ${Math.round(m / 1440)} ימים`; };
 const HARD = ['stressed', 'quit', 'frustrated'];

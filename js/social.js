@@ -1,8 +1,8 @@
 // MindHero – חברים מחוץ לצוות: קוד חבר, בקשות חברות, קרבות ישירים וקרב חי
-import * as DB from './store.js?v=41';
-import { $, $$, esc, modal, toast, beep, confetti } from './ui.js?v=41';
-import { heroSVG } from './hero.js?v=41';
-import { battleScreen } from './battle.js?v=41';
+import * as DB from './store.js?v=42';
+import { $, $$, esc, modal, toast, beep, confetti } from './ui.js?v=42';
+import { heroSVG } from './hero.js?v=42';
+import { battleScreen } from './battle.js?v=42';
 
 let C = null; // P, save, setScreen, home, runQuiz, mixed, addXP, mentorPopup, duelScreen, app, isActive
 export function initSocial(ctx) { C = ctx; }

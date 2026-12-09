@@ -1,7 +1,7 @@
 // MindHero – מבחנים בבית הספר: עולם נפרד, עם שותף שגדל בתוך ביצה ובוקע בערב המבחן
-import { $, $$, esc, modal, toast, beep, confetti, today } from './ui.js?v=41';
-import { GEO_TOPICS, FRAC_TOPICS, gcd, genQ, checkAnswer, answerHTML, prismSVG, pyramidSVG, roundSVG, netSVG, boxSVG, F, M, X } from './schoolgen.js?v=41';
-import { CREATURES, STAGE_NAME, creatureSVG, eggSVG } from './creatures.js?v=41';
+import { $, $$, esc, modal, toast, beep, confetti, today } from './ui.js?v=42';
+import { GEO_TOPICS, FRAC_TOPICS, gcd, genQ, checkAnswer, answerHTML, prismSVG, pyramidSVG, roundSVG, netSVG, boxSVG, F, M, X } from './schoolgen.js?v=42';
+import { CREATURES, STAGE_NAME, creatureSVG, eggSVG } from './creatures.js?v=42';
 
 let C = null; // הקשר מהאפליקציה: P, save, setScreen, home, bossHour, mentorFace
 export function initSchool(ctx) { C = ctx; }

@@ -1,19 +1,19 @@
 // MindHero – האפליקציה הראשית
-import * as DB from './store.js?v=41';
-import { LS } from './store.js?v=41';
-import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=41';
-import { generate } from './gen.js?v=41';
-import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=41';
-import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=41';
-import { ic, moodFace, lobbyScene } from './icons.js?v=41';
-import { TOPICS, topicById, grid100 } from './learn.js?v=41';
-import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=41';
-import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=41';
-import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=41';
-import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=41';
-import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=41';
-import { startExam } from './exam.js?v=41';
-import { parentScreen } from './parent.js?v=41';
+import * as DB from './store.js?v=42';
+import { LS } from './store.js?v=42';
+import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=42';
+import { generate } from './gen.js?v=42';
+import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=42';
+import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=42';
+import { ic, moodFace, lobbyScene } from './icons.js?v=42';
+import { TOPICS, topicById, grid100 } from './learn.js?v=42';
+import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=42';
+import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=42';
+import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=42';
+import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=42';
+import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=42';
+import { startExam } from './exam.js?v=42';
+import { parentScreen } from './parent.js?v=42';
 
 const app = $('#app');
 export const S = { team: null, teamData: null, pid: null, p: null, active: false, lastInput: Date.now(), inQuestion: null, messages: [] };
@@ -600,6 +600,7 @@ async function home() {
   if (p.chests?.length) return openChests(home);
   if (p.diag && unseenNews(p).length) return showNews(home);
   const fresh = p.diag ? checkSupers(p) : []; if (fresh.length) { save(true); return superReveal(fresh, home); }
+  if (p.diag && examNotice(p)) return;
   loadMessages();
   if (S._socialPid !== S.pid) { S._socialPid = S.pid; startSocial().then(() => homeBanners($('#social-banner'))); } else homeBanners($('#social-banner'));
 }
@@ -825,6 +826,35 @@ function levelUpFlow(after) {
 }
 // ---------- ארון וכוחות ----------
 // ---------- כוחות-על לאוסף ----------
+// ---------- הודעות על מבחן המחוננים: כשההורה קובע/משנה תאריך, ובנקודות ציון לקראתו ----------
+const MILESTONES = [30, 14, 7, 3, 1, 0];
+function examNotice(p) {
+  const ed = S.teamData?.examDate; if (!ed) return false;
+  const left = daysBetween(today(), ed); if (left < 0) return false;
+  const x = new Date(ed + 'T12:00'), dateHe = `יום ${['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'][x.getDay()]}, ${x.getDate()}.${x.getMonth() + 1}.${x.getFullYear()}`;
+  const done = () => { save(true); home(); };
+  if (p.seenExam !== ed) {
+    const changed = !!p.seenExam; p.seenExam = ed; p.examMs = MILESTONES.filter(m => m >= left).concat(p.examMs || []);
+    mentorPopup(`<h3 style="margin:0 0 6px">📅 ${changed ? 'תאריך המבחן עודכן!' : 'יש תאריך למבחן!'}</h3>${esc(p.name)}, ${changed ? 'קיבלתי עדכון:' : 'הגיע הרגע שחיכינו לו:'} <b>מבחן הקבלה לתוכנית המחוננים</b> ייערך ב<b>${dateHe}</b>.<br><br>
+      ⏳ נשארו <b>${left}</b> ימים. זה בדיוק מספיק זמן להגיע מוכן – אם ממשיכים כל יום.<br><br>
+      <b>התוכנית שלנו:</b><br>• ${goalMin()} דקות אימון בכל יום – המשימות כבר מתמקדות בפרקים שהכי צריך לחזק.<br>• סימולציה מלאה של 90 דקות פעם בשבוע, במחשב – כמו במבחן האמיתי.<br>• בשבוע האחרון – חזרה ורגיעה, בלי לחץ.<br><br>
+      אני איתך עד הסוף. ${esc(p.name)} – בוא נעשה את זה! 💪`, [{ t: 'יאללה!', primary: true, fn: done }]);
+    return true;
+  }
+  const m = MILESTONES.find(k => k >= left && !(p.examMs || []).includes(k));
+  if (m == null) return false;
+  p.examMs = [...(p.examMs || []), m];
+  const T = {
+    30: ['חודש למבחן! 🗓️', 'עוד חודש. זה הזמן לחזק את הפרקים החלשים – כל יום אימון עכשיו שווה כפול.'],
+    14: ['שבועיים למבחן! ⏳', 'נכנסים לישורת. מומלץ לעשות השבוע סימולציה מלאה במחשב, ולבדוק איפה עוד נופלים.'],
+    7: ['שבוע למבחן! 🔥', 'שבוע אחרון. ממשיכים להתאמן כל יום, עושים סימולציה אחת אחרונה, וישנים טוב.'],
+    3: ['3 ימים למבחן! 🎯', 'חוזרים על הטיפים מהאקדמיה (ניהול זמן, ניחוש חכם, דילוג על שאלה קשה), ותרגול קליל.'],
+    1: ['מחר המבחן! 🌙', 'היום – תרגול קצר ורגוע בלבד. הערב: לישון מוקדם. מחר: ארוחת בוקר טובה, וזוכרים שאתה מוכן.'],
+    0: ['היום המבחן! 🦸', 'עשית את העבודה. נושמים עמוק, קוראים כל שאלה עד הסוף, ולא נתקעים על שאלה אחת. אני גאה בך – לך תראה להם!'],
+  }[m];
+  mentorPopup(`<h3 style="margin:0 0 6px">${T[0]}</h3>${esc(p.name)}, ${T[1]}<br><br><small class="muted">המבחן: ${dateHe}</small>`, [{ t: m === 0 ? 'בהצלחה לי!' : 'הבנתי!', primary: true, fn: done }]);
+  return true;
+}
 function superReveal(ids, after) {
   const p = P(); const id = ids[0], s = SUPER[id];
   beep('level'); confetti();
