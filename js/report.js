@@ -1,8 +1,8 @@
 // MindHero – דוח מצב להדפסה / שמירה כ-PDF (עיצוב בהיר, A4)
-import { CHAPTERS, CH_ORDER } from './bank.js?v=42';
-import { heroSVG, rankOf } from './hero.js?v=42';
-import { esc, today } from './ui.js?v=42';
-import { moodFace } from './icons.js?v=42';
+import { CHAPTERS, CH_ORDER } from './bank.js?v=43';
+import { heroSVG, rankOf } from './hero.js?v=43';
+import { esc, today } from './ui.js?v=43';
+import { moodFace } from './icons.js?v=43';
 
 const MOOD_HE = { great: 'מעולה', ok: 'בסדר', tired: 'עייף', confused: 'לא מבין משהו', frustrated: 'מתוסכל', stressed: 'לחוץ מהמבחן', quit: 'רוצה לוותר' };
 const HARD = ['stressed', 'quit', 'frustrated'];

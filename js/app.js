@@ -1,19 +1,19 @@
 // MindHero – האפליקציה הראשית
-import * as DB from './store.js?v=42';
-import { LS } from './store.js?v=42';
-import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=42';
-import { generate } from './gen.js?v=42';
-import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=42';
-import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=42';
-import { ic, moodFace, lobbyScene } from './icons.js?v=42';
-import { TOPICS, topicById, grid100 } from './learn.js?v=42';
-import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=42';
-import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=42';
-import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=42';
-import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=42';
-import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=42';
-import { startExam } from './exam.js?v=42';
-import { parentScreen } from './parent.js?v=42';
+import * as DB from './store.js?v=43';
+import { LS } from './store.js?v=43';
+import { CHAPTERS, CH_ORDER, VERBAL, ANALOGY, LOGIC, MATH, ACADEMY } from './bank.js?v=43';
+import { generate } from './gen.js?v=43';
+import { STYLES, SKINS, ITEMS, POWERS, SLOT_HE, heroSVG, itemName, strongestPowerColor, levelUpOffers, rankOf, xpForLevel } from './hero.js?v=43';
+import { $, $$, esc, toast, modal, beep, confetti, sound, prepareQ, isCorrect, answerText, renderQuestion, markResult, today, weekKey, fmtTime, isMobile, bars, LETTERS, bm, explainHTML } from './ui.js?v=43';
+import { ic, moodFace, lobbyScene } from './icons.js?v=43';
+import { TOPICS, topicById, grid100 } from './learn.js?v=43';
+import { initSocial, startSocial, renderFriends, homeBanners } from './social.js?v=43';
+import { initSchool, schoolHub, homeCardHTML, alliesHTML } from './school.js?v=43';
+import { SUPER, checkSupers, heroWithFx, powerFx, PLACES, goldQuest, GOLD_NEED, legendShop, goldCoinSVG, shareHero } from './legend.js?v=43';
+import { BGS, RAR_NAME, bgScene, heroScene, rollBg, GIFTS, rollGift, addGift, giftHit } from './fun.js?v=43';
+import { battleScreen, PARENT_HERO, REACT_TXT } from './battle.js?v=43';
+import { startExam } from './exam.js?v=43';
+import { parentScreen } from './parent.js?v=43';
 
 const app = $('#app');
 export const S = { team: null, teamData: null, pid: null, p: null, active: false, lastInput: Date.now(), inQuestion: null, messages: [] };
@@ -211,6 +211,9 @@ const NEWS_LOG = [
   בשאלות <b>צורות</b> הופיעו לפעמים כמה תשובות שנראות בדיוק אותו דבר (למשל שני עיגולים צהובים – כי "סיבוב" של עיגול לא משנה כלום 😅).<br><br>
   תיקנתי: עכשיו כל ארבע התשובות תמיד נראות שונות. בדקתי 15,000 שאלות – ואף אחת לא חוזרת על הבעיה.<br><br>
   תודה, אתה עוזר לבנות משחק טוב יותר! 🏆` },
+  { id: 'n-2026-12-21', title: 'האקדמיה נפתחה לתרגול חוזר! 🎓', html: () => `${esc(P().name)}, ביקשת לתרגל שוב את <b>טקטיקות המבחן</b> – וצדקת!<br><br>
+  עכשיו בכל שיעור טקטיקה יש <b>שאלות בדיקה חדשות</b> (לכל טקטיקה עוד 3), וגם כפתור חדש: <b>🎯 תרגול הטקטיקה</b> – 6 שאלות חדשות מהפרק שהטקטיקה עוזרת בו (למשל "מלכודות סדרות" ← שאלות סדרות).<br><br>
+  אפשר לחזור לכל טקטיקה כמה פעמים שרוצים. טקטיקה שמתרגלים הופכת להרגל, והרגל עובד גם בלחץ של המבחן. 💪` },
 ];
 const NEWS_LATEST = NEWS_LOG[NEWS_LOG.length - 1].id;
 function unseenNews(p) { const i = NEWS_LOG.findIndex(n => n.id === p.seenNews); return NEWS_LOG.slice(i < 0 ? NEWS_LOG.length - 1 : i + 1).filter(n => n.html); }
@@ -991,23 +994,32 @@ function academy(tab = 'learn') {
   $$('.ch-card[data-t]').forEach(b => b.onclick = () => lessonPlayer(topicById(b.dataset.t), () => academy('learn')));
   $$('.ch-card[data-i]').forEach(b => b.onclick = () => lesson(ACADEMY[+b.dataset.i], () => academy('tact')));
 }
+function tacticPractice(a, after) {
+  const ch = a.ch && a.ch !== 'mix' ? a.ch : null;
+  runQuiz({ title: 'תרגול: ' + a.title, qs: ch ? buildQs([{ ch, n: 6 }]) : mixed(6), kind: 'practice', onDone: after });
+}
 function lesson(a, after) {
   startAct('tactic', a.title);
   S.active = true;
-  const L = qlogOf(P()), qk = 'acad:' + a.id; const quizOk = canUse(qk, 'p', [L]);
+  const L = qlogOf(P());
+  const pool = [{ k: 'acad:' + a.id, q: a.quiz }, ...(a.more || []).map((q, i) => ({ k: 'acad:' + a.id + ':' + (i + 1), q }))];
+  const pick = pool.find(x => canUse(x.k, 'p', [L]));
+  const chName = a.ch && a.ch !== 'mix' ? CHAPTERS[a.ch].name : 'כל הפרקים';
+  const practiceBtn = `<button class="btn ${pick ? 'ghost' : 'primary'} big" id="lprac">${ic('target')} תרגול הטקטיקה – 6 שאלות חדשות (${chName})</button>`;
   setScreen(`<header class="topbar"><button class="icon-btn" id="bk" aria-label="חזרה">${ic('back')}</button><b>${a.title}</b><span></span></header>
   <main class="lesson"><div class="mentor-say">${mentorFace()}<div class="bubble">${a.body}</div></div>
-  ${quizOk ? `<div class="lesson-q"><h3>בדיקה קצרה</h3><p>${a.quiz.q}</p><div class="opts">${a.quiz.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="ol">${LETTERS[i]}</span><span class="ot">${o}</span></button>`).join('')}</div></div>` : `<p class="muted center">כבר פתרת את שאלת הבדיקה של השיעור הזה – היא לא תישאל שוב.</p><button class="btn primary big" id="ldone0">המשך</button>`}<div id="lfb"></div></main>`, { active: true });
-  if (!quizOk) { $('#ldone0').onclick = after; $('#bk').onclick = after; return; }
-  let tried = false;
+  ${pick ? `<div class="lesson-q"><h3>בדיקה קצרה</h3><p>${pick.q.q}</p><div class="opts">${pick.q.opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="ol">${LETTERS[i]}</span><span class="ot">${o}</span></button>`).join('')}</div></div><div id="lfb"></div>${practiceBtn}` : `<p class="muted center">פתרת כבר את כל שאלות הבדיקה של השיעור. אפשר להמשיך לתרגל את הטקטיקה על שאלות חדשות.</p>${practiceBtn}<button class="btn link" id="ldone0">חזרה לאקדמיה</button>`}</main>`, { active: true });
   $('#bk').onclick = after;
+  $('#lprac').onclick = () => tacticPractice(a, after);
+  if (!pick) { $('#ldone0').onclick = after; return; }
+  let tried = false;
   $$('.lesson-q .opt').forEach(b => b.onclick = () => {
     const i = +b.dataset.i; if ($('.lesson-q').classList.contains('locked')) return;
-    if (!tried) { tried = true; L[qk] = 'p'; save(); }
-    if (i === a.quiz.ans) {
+    if (!tried) { tried = true; L[pick.k] = (L[pick.k] || '') + 'p'; save(); }
+    if (i === pick.q.ans) {
       $('.lesson-q').classList.add('locked'); b.classList.add('right'); beep('ok');
-      const first = !P().academy[a.id]; P().academy[a.id] = true; if (first) { addXP(30); addCoins(20); } save(); if (S.act) S.act.done = true;
-      $('#lfb').innerHTML = `<div class="feedback ok"><div class="fb-head">${ic('check')} נכון${first ? `<span class="xp">${ic('xp')}+30</span>` : ''}</div><button class="btn primary big" id="ldone">המשך</button></div>`;
+      const first = !P().academy[a.id]; P().academy[a.id] = true; if (first) { addXP(30); addCoins(20); } else { addXP(5); } save(); if (S.act) S.act.done = true;
+      $('#lfb').innerHTML = `<div class="feedback ok"><div class="fb-head">${ic('check')} נכון<span class="xp">${ic('xp')}+${first ? 30 : 5}</span></div><button class="btn primary big" id="ldone">המשך</button></div>`;
       $('#ldone').onclick = () => P().pendingLevels ? levelUpFlow(after) : after();
     } else { b.classList.add('wrong'); beep('bad'); toast('לא בדיוק. קרא שוב את ההסבר ונסה שוב.'); }
   });
